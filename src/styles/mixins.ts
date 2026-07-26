@@ -97,6 +97,16 @@ const mixins = {
     }
   `,
 
+  /* Phone-width "newspaper" body setting: justified, hyphenated text so
+     narrow mono paragraphs read as typeset instead of ragged. Shared by
+     the About bio, Experience descriptions, Work cards, and Contact. */
+  newspaperText: css`
+    @media (max-width: 600px) {
+      text-align: justify;
+      hyphens: auto;
+    }
+  `,
+
   fancyList: css`
     padding: 0;
     margin: 0;

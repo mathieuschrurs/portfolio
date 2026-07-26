@@ -193,10 +193,16 @@ const MobileMenu = styled.aside<{ $open: boolean; $compact: boolean }>`
   top: ${({ $compact }) =>
     $compact ? 'var(--nav-scroll-height)' : 'var(--nav-height)'};
   right: 0;
+  /* dvh where supported: with 100vh the bottom of the panel (CV command,
+     social row) can sit behind the phone's retracted URL bar. */
   height: ${({ $compact }) =>
     $compact
       ? 'calc(100vh - var(--nav-scroll-height))'
       : 'calc(100vh - var(--nav-height))'};
+  height: ${({ $compact }) =>
+    $compact
+      ? 'calc(100dvh - var(--nav-scroll-height))'
+      : 'calc(100dvh - var(--nav-height))'};
   width: min(84vw, 360px);
   background-color: var(--bg-color);
   border-left: 1px solid var(--border-color);

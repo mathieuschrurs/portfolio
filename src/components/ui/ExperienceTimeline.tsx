@@ -85,6 +85,12 @@ const LogWrap = styled.ol`
 const Entry = styled.li`
   position: relative;
   padding-left: clamp(2.5rem, 2rem + 2.5vw, 4.5rem);
+
+  /* The Marker narrows to 16px here; give the reclaimed rail width back
+     to the text column. */
+  @media (max-width: 600px) {
+    padding-left: 2rem;
+  }
 `;
 
 /* Tick mark crossing the spine, like a graduation on a plotter axis. */

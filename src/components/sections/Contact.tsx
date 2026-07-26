@@ -12,6 +12,8 @@ import SectionWrapper from "../layout/SectionWrapper";
 const StyledContactSection = styled(SectionWrapper)`
   max-width: 900px;
   min-height: 100vh;
+  /* Small-viewport height where supported — see StyledHero. */
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -39,6 +41,7 @@ const StyledDescription = styled.p`
   color: var(--text-secondary-color);
   max-width: 46em;
   margin: 0;
+  ${({ theme }) => theme.mixins.newspaperText};
 `;
 
 const StyledCTA = styled.div`

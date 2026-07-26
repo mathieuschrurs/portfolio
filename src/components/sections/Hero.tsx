@@ -5,6 +5,10 @@ import CommandLink from "../ui/CommandLink";
 
 const StyledHero = styled.section`
   min-height: calc(100vh - var(--nav-height));
+  /* Small-viewport height where supported: on phones 100vh includes the
+     retracted URL bar, which overfills the first screen and pushes the
+     actions below the fold. */
+  min-height: calc(100svh - var(--nav-height));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -45,12 +49,14 @@ const StyledOverline = styled.p`
 /* The name as a shell prompt: an accent chevron, the handle, and a blinking
    caret. Sized to keep the whole line on one row inside the left column at
    desktop widths (mono runs wide, so the ceiling is well below the old sans
-   value). */
+   value). The floor keeps prompt + name + caret (~17.6ch of mono) on a
+   single line down to ~320px screens; the old 2.2rem floor broke the
+   name mid-word on phones. */
 const StyledBigName = styled.h1`
   color: var(--text-primary-color);
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: clamp(2.2rem, 1rem + 4vw, 4rem);
+  font-size: clamp(1.6rem, 0.9rem + 4vw, 4rem);
   line-height: 1.05;
   letter-spacing: 0;
   margin-bottom: 0;
@@ -87,6 +93,17 @@ const StyledBio = styled.p`
   font-size: var(--fz-lg);
   line-height: 1.6;
   max-width: 42em;
+
+  ${({ theme }) => theme.mixins.newspaperText};
+
+  /* On phones each authored line is already wider than the screen, so the
+     hard breaks produce a double-wrapped ragged block; let the three
+     sentences flow as one paragraph instead. */
+  @media (max-width: 600px) {
+    br {
+      display: none;
+    }
+  }
 `;
 
 /* Actions as terminal commands (see CommandLink); font-size set here since
@@ -183,10 +200,13 @@ const Hero = () => {
 
           <motion.div variants={riseIn} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             <StyledBio>
+              {/* Explicit spaces after the breaks: JSX strips the newline
+                  whitespace, and phones hide the <br>s and reflow this as
+                  one paragraph (see StyledBio). */}
               I used to publish music and teach languages.
-              <br />
+              <br />{' '}
               Both ran on structure, timing, clarity and human connection.
-              <br />
+              <br />{' '}
               So does the software I now build.
             </StyledBio>
           </motion.div>

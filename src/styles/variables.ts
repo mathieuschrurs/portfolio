@@ -29,6 +29,13 @@ const variables = css`
     --nav-height: 100px;
     --nav-scroll-height: 70px;
 
+    /* The 100px desktop bar reads as dead chrome on a phone screen; every
+       consumer (hero offset, mobile menu top/height) follows these vars. */
+    @media (max-width: 768px) {
+      --nav-height: 80px;
+      --nav-scroll-height: 60px;
+    }
+
     --section-padding-desktop: 100px;
     --section-padding-tablet: 80px;
     --section-padding-mobile: 60px;

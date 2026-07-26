@@ -239,6 +239,7 @@ const DescriptionText = styled.span`
   font-size: var(--fz-sm);
   line-height: 1.65;
   color: var(--text-secondary-color);
+  ${({ theme }) => theme.mixins.newspaperText};
   transition:
     opacity 600ms ${easeOutQuint} 220ms,
     transform 600ms ${easeOutQuint} 220ms;

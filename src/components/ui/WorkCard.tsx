@@ -115,6 +115,7 @@ const StyledDescription = styled.p`
   font-size: var(--fz-sm);
   line-height: 1.6;
   color: var(--text-secondary-color);
+  ${({ theme }) => theme.mixins.newspaperText};
 `;
 
 const StyledPrompt = styled.span`

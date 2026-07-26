@@ -72,6 +72,16 @@ const StyledText = styled.div`
       }
     }
   }
+
+  /* Paragraphs keep their normal blank-line separation; the justified
+     setting itself is the shared phone-width mixin. */
+  p {
+    ${({ theme }) => theme.mixins.newspaperText};
+
+    @media (max-width: 600px) {
+      line-height: 1.65;
+    }
+  }
 `;
 
 const StyledPanelColumn = styled.div`

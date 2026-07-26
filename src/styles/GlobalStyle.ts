@@ -103,7 +103,16 @@ const GlobalStyle = createGlobalStyle`
     padding: 200px clamp(25px, 10vw, 150px);
 
     &.fillHeight {
-      padding: 0 clamp(25px, 10vw, 150px);
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    /* Phones: 10vw gutters squeeze the column hard (~39px a side on a
+       390px screen); a fixed 24px gutter gives the text back ~30px of
+       measure while still clearing the screen edge. */
+    @media (max-width: 480px) {
+      padding-left: 24px;
+      padding-right: 24px;
     }
   }
 
