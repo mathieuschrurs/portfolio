@@ -236,7 +236,10 @@ const Description = styled(motion.p)`
 const DescriptionText = styled.span`
   display: block;
   font-family: var(--font-mono);
-  font-size: var(--fz-sm);
+  /* fz-md, not fz-sm: this is the section's main reading text, and 14px
+     mono squints on a full-size screen. Still a step below Role's size,
+     so the hierarchy holds. */
+  font-size: var(--fz-md);
   line-height: 1.65;
   color: var(--text-secondary-color);
   ${({ theme }) => theme.mixins.newspaperText};

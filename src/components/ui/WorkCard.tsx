@@ -113,7 +113,7 @@ const StyledDescription = styled.p`
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--fz-sm);
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text-secondary-color);
   ${({ theme }) => theme.mixins.newspaperText};
 `;

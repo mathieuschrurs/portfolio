@@ -12,14 +12,16 @@ const variables = css`
       ui-monospace, monospace;
     --font-sans: var(--font-mono);
 
-    --fz-xxs: 12px;
-    --fz-xs: 13px;
-    --fz-sm: 14px;
-    --fz-md: 16px;
-    --fz-lg: 18px;
-    --fz-xl: 20px;
-    --fz-xxl: 22px;
-    --fz-heading: 32px;
+    /* rem, not px: identical at default settings but the whole scale
+       follows the user's browser font-size preference. */
+    --fz-xxs: 0.75rem;
+    --fz-xs: 0.8125rem;
+    --fz-sm: 0.875rem;
+    --fz-md: 1rem;
+    --fz-lg: 1.125rem;
+    --fz-xl: 1.25rem;
+    --fz-xxl: 1.375rem;
+    --fz-heading: 2rem;
 
     /******************************
      * SIZING + SPACING

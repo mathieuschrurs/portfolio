@@ -50,7 +50,10 @@ const StyledAboutGrid = styled.div`
 
 const StyledText = styled.div`
   p {
-    margin: 0 0 1.4rem;
+    /* One full line-advance (1.7 x 1rem) between beats: at the old 1.4rem
+       the gap was smaller than a text line, so paragraphs barely read as
+       separated. */
+    margin: 0 0 1.7rem;
     max-width: 62ch;
     color: var(--text-secondary-color);
     font-family: var(--font-mono);

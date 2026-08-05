@@ -92,7 +92,9 @@ const StyledBio = styled.p`
   font-family: var(--font-mono);
   font-size: var(--fz-lg);
   line-height: 1.6;
-  max-width: 42em;
+  /* Measured in ch so the cap is a character count, not a px width; 65ch
+     clears the longest authored line (61 chars) without rewrapping it. */
+  max-width: 65ch;
 
   ${({ theme }) => theme.mixins.newspaperText};
 

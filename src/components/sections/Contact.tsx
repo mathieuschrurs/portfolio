@@ -39,7 +39,9 @@ const StyledDescription = styled.p`
   font-size: var(--fz-lg);
   line-height: 1.6;
   color: var(--text-secondary-color);
-  max-width: 46em;
+  /* ch, not em: 46em at this size ran ~76 mono characters per line, past
+     comfortable reading measure. 58ch holds the line at ~58 characters. */
+  max-width: 58ch;
   margin: 0;
   ${({ theme }) => theme.mixins.newspaperText};
 `;
